@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1a7a5e" id="theme-color-meta">
+<meta name="theme-color" content="#1a7a5e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="حساب‌های بانکی">
 <title>حساب‌های بانکی</title>
@@ -25,38 +25,8 @@
     --success-bg:  oklch(96% 0.04 145);
     --r1: 8px; --r2: 12px; --r3: 18px;
   }
-  [data-theme="dark"] {
-    --accent:     oklch(66% 0.13 162);
-    --accent-2:   oklch(74% 0.11 162);
-    --accent-bg:  oklch(22% 0.05 162);
-    --accent-ring:oklch(50% 0.12 162);
-    --surface:    oklch(13% 0 0);
-    --raised:     oklch(18% 0 0);
-    --border:     oklch(27% 0 0);
-    --text:       oklch(94% 0 0);
-    --muted:      oklch(58% 0 0);
-    --danger:     oklch(66% 0.18 24);
-    --danger-bg:  oklch(20% 0.05 24);
-    --success:    oklch(68% 0.14 145);
-    --success-bg: oklch(20% 0.05 145);
-  }
-  [data-theme="light"] {
-    --accent:      oklch(44% 0.14 162);
-    --accent-2:    oklch(56% 0.14 162);
-    --accent-bg:   oklch(95% 0.04 162);
-    --accent-ring: oklch(70% 0.12 162);
-    --surface:     oklch(98% 0 0);
-    --raised:      oklch(100% 0 0);
-    --border:      oklch(90% 0 0);
-    --text:        oklch(16% 0 0);
-    --muted:       oklch(52% 0 0);
-    --danger:      oklch(52% 0.18 24);
-    --danger-bg:   oklch(97% 0.03 24);
-    --success:     oklch(48% 0.15 145);
-    --success-bg:  oklch(96% 0.04 145);
-  }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root {
       --accent:     oklch(66% 0.13 162);
       --accent-2:   oklch(74% 0.11 162);
       --accent-bg:  oklch(22% 0.05 162);
@@ -73,7 +43,7 @@
     }
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Vazirmatn', system-ui, sans-serif; background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.65; min-height: 100dvh; transition: background .2s, color .2s; }
+  body { font-family: 'Vazirmatn', system-ui, sans-serif; background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.65; min-height: 100dvh; }
   #app { max-width: 620px; margin: 0 auto; padding: 24px 16px 96px; }
   header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
   .logo { display: flex; align-items: center; gap: 10px; }
@@ -91,7 +61,7 @@
   .search-row { display: flex; gap: 8px; margin-bottom: 20px; }
   .search-wrap { position: relative; flex: 1; }
   .search-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  input[type=text], input[type=search], input[type=password], input[type=tel], textarea {
+  input[type=text], input[type=search], input[type=password], textarea {
     font-family: inherit; font-size: 14px; border: 1.5px solid var(--border); border-radius: var(--r1);
     padding: 10px 12px; background: var(--raised); color: var(--text); width: 100%; outline: none; transition: border-color .15s, box-shadow .15s;
   }
@@ -143,25 +113,14 @@
   .lock-icon { font-size: 48px; text-align: center; }
   .lock-title { font-size: 20px; font-weight: 700; text-align: center; }
   .lock-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: -12px; }
-
-  /* PIN pad */
-  .pin-display { display: flex; justify-content: center; gap: 12px; margin: 4px 0; }
-  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; transition: background .15s; }
-  .pin-dot.filled { background: var(--accent); }
-  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .pin-key { background: var(--raised); border: 1.5px solid var(--border); border-radius: var(--r2); padding: 16px; font-size: 20px; font-weight: 600; text-align: center; cursor: pointer; transition: filter .1s, background .1s; user-select: none; }
-  .pin-key:active { filter: brightness(.88); }
-  .pin-key.del { font-size: 16px; color: var(--muted); }
-  .pin-key.empty { background: transparent; border-color: transparent; cursor: default; }
-
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-left: 44px; }
+  .pw-toggle { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; color: var(--muted); font-size: 16px; cursor: pointer; }
   .lock-error { color: var(--danger); font-size: 13px; text-align: center; min-height: 18px; }
   .lock-hint { font-size: 12px; color: var(--muted); text-align: center; }
 
   /* Change password */
   .change-pw-btn { background: none; border: none; color: var(--muted); font-size: 12px; padding: 0; text-decoration: underline; cursor: pointer; }
-
-  /* Theme toggle */
-  .theme-btn { background: var(--accent-bg); color: var(--accent); padding: 9px 13px; font-size: 16px; border-radius: var(--r1); }
 
   @media (max-width: 400px) {
     .grid-2 { grid-template-columns: 1fr; }
@@ -174,17 +133,25 @@
 <!-- Lock Screen -->
 <div id="lock-screen">
   <div class="lock-box">
-    <div class="lock-icon">💳</div>
+    <div class="lock-icon">🔐</div>
     <div class="lock-title" id="lock-title">ورود به برنامه</div>
-    <div class="lock-sub" id="lock-sub">رمز عددی خود را وارد کنید</div>
-
-    <div class="pin-display" id="pin-display"></div>
-    <div class="lock-error" id="lock-error"></div>
-
-    <div class="pin-pad" id="pin-pad">
-      <!-- generated by JS -->
+    <div class="lock-sub" id="lock-sub">رمز عبور خود را وارد کنید</div>
+    <div class="field-group">
+      <div class="pw-wrap">
+        <input type="password" id="pw-input" placeholder="رمز عبور" onkeydown="if(event.key==='Enter')submitLock()">
+        <button class="pw-toggle" onclick="togglePw('pw-input',this)" tabindex="-1">👁</button>
+      </div>
     </div>
-
+    <div id="pw-input2-wrap" class="field-group" style="display:none">
+      <div class="pw-wrap">
+        <input type="password" id="pw-input2" placeholder="تکرار رمز عبور" onkeydown="if(event.key==='Enter')submitLock()">
+        <button class="pw-toggle" onclick="togglePw('pw-input2',this)" tabindex="-1">👁</button>
+      </div>
+    </div>
+    <div class="lock-error" id="lock-error"></div>
+    <button class="btn-primary" onclick="submitLock()" style="justify-content:center;padding:13px">
+      <span id="lock-btn-text">ورود</span>
+    </button>
     <div class="lock-hint" id="lock-hint"></div>
   </div>
 </div>
@@ -192,14 +159,13 @@
 <div id="app" style="display:none">
   <header>
     <div class="logo">
-      <div class="logo-icon">💳</div>
+      <div class="logo-icon">🏦</div>
       <div>
         <h1>حساب‌های بانکی</h1>
         <div class="subtitle">رمزنگاری‌شده · محلی</div>
       </div>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
-      <button class="theme-btn" onclick="toggleTheme()" id="theme-btn" title="تغییر تم">🌙</button>
       <button class="btn-icon" onclick="openChangePw()" title="تغییر رمز">🔑</button>
       <button class="btn-primary" onclick="openForm()"><span style="font-size:18px;line-height:1">+</span> افزودن</button>
     </div>
@@ -232,12 +198,12 @@
       <button class="btn-close" onclick="closeForm()">×</button>
     </div>
     <div class="field-group"><label>نام صاحب حساب *</label><input type="text" id="f-name" placeholder="مثلاً: علی رضایی"></div>
-    <div class="field-group"><label>کد ملی</label><input type="tel" id="f-nid" inputmode="numeric" placeholder="۱۰ رقم"></div>
+    <div class="field-group"><label>کد ملی</label><input type="text" id="f-nid" inputmode="numeric" placeholder="۱۰ رقم"></div>
     <div class="grid-2">
-      <div class="field-group"><label>شماره حساب ۱</label><input type="tel" id="f-a1" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۲</label><input type="tel" id="f-a2" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۳</label><input type="tel" id="f-a3" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۴</label><input type="tel" id="f-a4" inputmode="numeric" placeholder="—"></div>
+      <div class="field-group"><label>شماره حساب ۱</label><input type="text" id="f-a1" inputmode="numeric" placeholder="—"></div>
+      <div class="field-group"><label>شماره حساب ۲</label><input type="text" id="f-a2" inputmode="numeric" placeholder="—"></div>
+      <div class="field-group"><label>شماره حساب ۳</label><input type="text" id="f-a3" inputmode="numeric" placeholder="—"></div>
+      <div class="field-group"><label>شماره حساب ۴</label><input type="text" id="f-a4" inputmode="numeric" placeholder="—"></div>
     </div>
     <div class="field-group"><label>توضیحات</label><textarea id="f-notes" rows="3" style="resize:vertical" placeholder="بانک، شعبه، یا هر یادداشتی..."></textarea></div>
     <div class="form-actions">
@@ -249,24 +215,19 @@
 
 <!-- Change Password Sheet -->
 <div id="cpw-overlay" class="overlay" style="display:none" onclick="if(event.target===this)closeCpw()">
-  <div class="sheet" style="max-width:420px">
+  <div class="sheet" style="max-width:400px">
     <div class="sheet-header">
-      <span class="sheet-title">تغییر رمز عددی</span>
+      <span class="sheet-title">تغییر رمز عبور</span>
       <button class="btn-close" onclick="closeCpw()">×</button>
     </div>
-    <p style="font-size:13px;color:var(--muted)">رمز فعلی را وارد کنید، سپس رمز جدید را دو بار تأیید کنید.</p>
-
-    <div class="field-group">
-      <label>رمز فعلی</label>
-      <input type="tel" id="cpw-old" inputmode="numeric" placeholder="رمز عددی فعلی" maxlength="20">
+    <div class="field-group"><label>رمز فعلی</label>
+      <div class="pw-wrap"><input type="password" id="cpw-old" placeholder="رمز فعلی"><button class="pw-toggle" onclick="togglePw('cpw-old',this)" tabindex="-1">👁</button></div>
     </div>
-    <div class="field-group">
-      <label>رمز جدید (حداقل ۴ رقم)</label>
-      <input type="tel" id="cpw-new" inputmode="numeric" placeholder="رمز عددی جدید" maxlength="20">
+    <div class="field-group"><label>رمز جدید</label>
+      <div class="pw-wrap"><input type="password" id="cpw-new" placeholder="حداقل ۴ کاراکتر"><button class="pw-toggle" onclick="togglePw('cpw-new',this)" tabindex="-1">👁</button></div>
     </div>
-    <div class="field-group">
-      <label>تکرار رمز جدید</label>
-      <input type="tel" id="cpw-new2" inputmode="numeric" placeholder="تکرار رمز جدید" maxlength="20">
+    <div class="field-group"><label>تکرار رمز جدید</label>
+      <div class="pw-wrap"><input type="password" id="cpw-new2" placeholder="تکرار رمز جدید"><button class="pw-toggle" onclick="togglePw('cpw-new2',this)" tabindex="-1">👁</button></div>
     </div>
     <div class="lock-error" id="cpw-error"></div>
     <div class="form-actions">
@@ -281,7 +242,6 @@
 const SALT_KEY = 'bk_salt';
 const DATA_KEY = 'bk_enc';
 const PW_HASH_KEY = 'bk_ph';
-const THEME_KEY = 'bk_theme';
 
 async function deriveKey(password, salt) {
   const enc = new TextEncoder();
@@ -298,6 +258,7 @@ async function encrypt(data, password) {
   const key  = await deriveKey(password, salt);
   const enc  = new TextEncoder();
   const ct   = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(data)));
+  // pack: salt(16) + iv(12) + ciphertext
   const buf = new Uint8Array(16 + 12 + ct.byteLength);
   buf.set(salt, 0); buf.set(iv, 16); buf.set(new Uint8Array(ct), 28);
   return btoa(String.fromCharCode(...buf));
@@ -318,524 +279,287 @@ async function hashPassword(pw) {
   return btoa(String.fromCharCode(...new Uint8Array(buf)));
 }
 
-// ── Theme ───────────────────────────────────────────────────────
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  document.getElementById('theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
-  document.getElementById('theme-color-meta').content = theme === 'dark' ? '#0f1f1c' : '#1a7a5e';
-  localStorage.setItem(THEME_KEY, theme);
+// ── State ───────────────────────────────────────────────────────
+let SESSION_PW = null;
+let editingId  = null;
+
+// ── Lock screen logic ───────────────────────────────────────────
+const isFirstRun = () => !localStorage.getItem(PW_HASH_KEY);
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (isFirstRun()) {
+    document.getElementById('lock-title').textContent = 'ساخت رمز عبور';
+    document.getElementById('lock-sub').textContent   = 'برای اولین بار یک رمز عبور بسازید';
+    document.getElementById('pw-input2-wrap').style.display = '';
+    document.getElementById('lock-btn-text').textContent    = 'ساخت رمز';
+    document.getElementById('lock-hint').textContent = 'این رمز برای رمزنگاری داده‌هایتان استفاده می‌شود. آن را فراموش نکنید.';
+  }
+  document.getElementById('pw-input').focus();
+});
+
+async function submitLock() {
+  const pw  = document.getElementById('pw-input').value;
+  const err = document.getElementById('lock-error');
+  err.textContent = '';
+  if (!pw) { err.textContent = 'رمز عبور را وارد کنید'; return; }
+
+  if (isFirstRun()) {
+    const pw2 = document.getElementById('pw-input2').value;
+    if (pw.length < 4) { err.textContent = 'رمز باید حداقل ۴ کاراکتر باشد'; return; }
+    if (pw !== pw2)    { err.textContent = 'رمزها یکسان نیستند'; return; }
+    localStorage.setItem(PW_HASH_KEY, await hashPassword(pw));
+    SESSION_PW = pw;
+    await saveData([]);
+    unlock();
+  } else {
+    const stored = localStorage.getItem(PW_HASH_KEY);
+    if (await hashPassword(pw) !== stored) { err.textContent = 'رمز عبور اشتباه است'; return; }
+    SESSION_PW = pw;
+    unlock();
+  }
 }
 
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') || 'light';
-  applyTheme(cur === 'dark' ? 'light' : 'dark');
+async function unlock() {
+  document.getElementById('lock-screen').style.display = 'none';
+  document.getElementById('app').style.display = '';
+  render();
 }
 
-function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
-  if (saved) { applyTheme(saved); return; }
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(prefersDark ? 'dark' : 'light');
+// ── Data helpers ────────────────────────────────────────────────
+async function loadData() {
+  const enc = localStorage.getItem(DATA_KEY);
+  if (!enc) return [];
+  try { return await decrypt(enc, SESSION_PW); }
+  catch { return []; }
 }
 
-// ── PIN pad ─────────────────────────────────────────────────────
-let pinBuffer = '';
-let pinMode = 'login'; // 'login' | 'setup1' | 'setup2'
-let pinFirst = '';
-const PIN_MAX = 8;
+async function saveData(data) {
+  localStorage.setItem(DATA_KEY, await encrypt(data, SESSION_PW));
+}
 
-function buildPinPad() {
-  const pad = document.getElementById('pin-pad');
-  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
-  pad.innerHTML = keys.map(k => {
-    if (k === '') return `<div class="pin-key empty"></div>`;
-    if (k === '⌫') return `<button class="pin-key del" onclick="pinDel()">⌫</button>`;
-    return `<button class="pin-key" onclick="pinPress('${k}')">${k}</button>`;
+// ── UI helpers ──────────────────────────────────────────────────
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const initial = name => (name || '?').trim()[0].toUpperCase();
+
+let toastTimer;
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(e => e.remove());
+  clearTimeout(toastTimer);
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el);
+  toastTimer = setTimeout(() => el.remove(), 2800);
+}
+
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+}
+
+// ── Render ──────────────────────────────────────────────────────
+async function render() {
+  const q   = document.getElementById('search').value.trim();
+  const all = await loadData();
+  const list = q
+    ? all.filter(a => [a.name,a.nid,a.a1,a.a2,a.a3,a.a4,a.notes].some(v => v?.includes(q)))
+    : all;
+
+  const totalAccounts = all.reduce((n,a) => n + [a.a1,a.a2,a.a3,a.a4].filter(Boolean).length, 0);
+  document.getElementById('stats').innerHTML = all.length
+    ? `<span class="stat-chip"><strong>${all.length}</strong> نفر</span>
+       <span class="stat-chip"><strong>${totalAccounts}</strong> شماره حساب</span>
+       ${q ? `<span class="stat-chip"><strong>${list.length}</strong> نتیجه</span>` : ''}`
+    : '';
+
+  const el = document.getElementById('list');
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">
+      <div class="empty-icon">${q ? '🔍' : '🏦'}</div>
+      <h2>${q ? 'نتیجه‌ای یافت نشد' : 'هنوز حسابی ثبت نشده'}</h2>
+      <p>${q ? 'عبارت دیگری امتحان کنید' : 'روی «+ افزودن» کلیک کنید'}</p>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(a => {
+    const fields = [['حساب ۱',a.a1],['حساب ۲',a.a2],['حساب ۳',a.a3],['حساب ۴',a.a4]].filter(([,v])=>v);
+    return `<div class="card">
+      <div class="card-header">
+        <div class="card-avatar">${esc(initial(a.name))}</div>
+        <div class="card-meta">
+          <div class="card-name">${esc(a.name)}</div>
+          ${a.nid ? `<div class="card-nid">کد ملی: ${esc(a.nid)}</div>` : ''}
+        </div>
+        <div class="card-actions">
+          <button class="btn-ghost" onclick="openForm(${a.id})">ویرایش</button>
+          <button class="btn-danger" onclick="del(${a.id})">حذف</button>
+        </div>
+      </div>
+      ${fields.length ? `<div class="divider"></div><div class="card-fields">
+        ${fields.map(([l,v]) => `<div class="field-item">
+          <span class="field-label">${l}</span>
+          <span class="field-val">${esc(v)}</span>
+        </div>`).join('')}
+      </div>` : ''}
+      ${a.notes ? `<div class="card-notes">📝 ${esc(a.notes)}</div>` : ''}
+    </div>`;
   }).join('');
 }
 
-function updatePinDisplay() {
-  const max = pinMode === 'setup1' || pinMode === 'setup2' ? PIN_MAX : PIN_MAX;
-  const dots = document.getElementById('pin-display');
-  const len = Math.max(pinBuffer.length, 4);
-  dots.innerHTML = Array.from({length: Math.max(len, pinBuffer.length)}, (_,i) =>
-    `<div class="pin-dot${i < pinBuffer.length ? ' filled' : ''}"></div>`
-  ).join('');
+// ── CRUD ────────────────
+async function openForm(id = null) {
+  editingId = id;
+  const a = id ? (await loadData()).find(x => x.id === id) : {};
+  document.getElementById('form-title').textContent = id ? 'ویرایش حساب' : 'افزودن حساب';
+  ['name','nid','a1','a2','a3','a4','notes'].forEach(k => {
+    document.getElementById('f-' + k).value = a?.[k] ?? '';
+  });
+  document.getElementById('overlay').style.display = 'flex';
+  setTimeout(() => document.getElementById('f-name').focus(), 50);
 }
 
-function pinPress(digit) {
-  if (pinBuffer.length >= PIN_MAX) return;
-  pinBuffer += digit;
-  document.getElementById('lock-error').textContent = '';
-  updatePinDisplay();
-  if (pinBuffer.length >= 4) {
-    // auto-submit after short delay for UX
-    setTimeout(submitPin, 120);
+function closeForm() { document.getElementById('overlay').style.display = 'none'; editingId = null; }
+function overlayClick(e) { if (e.target === e.currentTarget) closeForm(); }
+
+async function saveForm() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  const rec = {
+    name,
+    nid:   document.getElementById('f-nid').value.trim(),
+    a1:    document.getElementById('f-a1').value.trim(),
+    a2:    document.getElementById('f-a2').value.trim(),
+    a3:    document.getElementById('f-a3').value.trim(),
+    a4:    document.getElementById('f-a4').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+  };
+  const all = await loadData();
+  if (editingId) {
+    const i = all.findIndex(x => x.id === editingId);
+    if (i !== -1) all[i] = { ...all[i], ...rec };
+  } else {
+    rec.id = Date.now();
+    all.push(rec);
   }
+  await saveData(all);
+  closeForm();
+  render();
 }
 
-function pinDel() {
-  pinBuffer = pinBuffer.slice(0, -1);
-  updatePinDisplay();
+async function del(id) {
+  if (!confirm('این حساب حذف شود؟')) return;
+  await saveData((await loadData()).filter(x => x.id !== id));
+  render();
 }
 
-async function submitPin() {
-  const pin = pinBuffer;
-  const err = document.getElementById('lock-error');
-
-  if (pinMode === 'setup1') {
-    if (pin.length < 4) { err.textContent = 'رمز باید حداقل ۴ رقم باشد'; pinBuffer = ''; updatePinDisplay(); return; }
-    pinFirst = pin;
-    pinBuffer = '';
-    pinMode = 'setup2';
-    document.getElementById('lock-title').textContent = 'تأیید رمز';
-    document.getElementById('lock-sub').textContent = 'رمز را دوباره وارد کنید';
-    document.getElementById('lock-hint').textContent = '';
-    updatePinDisplay();
-    return;
-  }
-
-  if (pinMode === 'setup2') {
-    if (pin !== pinFirst) {
-      err.textContent = 'رمزها یکسان نیستند';
-      pinBuffer = ''; pinFirst = '';
-      pinMode = 'setup1';
-      document.getElementById('lock-title').textContent = 'ساخت رمز عددی';
-      document.getElementById('lock-sub').textContent = 'یک رمز عددی بسازید';
-      document.getElementById('lock-hint').textContent = 'حداقل ۴ رقم';
-      updatePinDisplay();
-      return;
-    }
-    localStorage.setItem(PW_HASH_KEY, await hashPassword(pin));
-    SESSION_PW = pin;
-    await saveData([]);
-    unlock();
-    return;
-  }
-
-  // login mode
-  const stored = localStorage.getItem(PW_HASH_KEY);
-  if (await hashPassword(pin) !== stored) {
-    err.textContent = 'رمز اشتباه است';
-    pinBuffer = '';
-    updatePinDisplay();
-    return;
-  }
-  SESSION_PW = pin;
-  unlock();
+// ── Backup / Restore ────────────────
+async function backup() {
+  const data = await loadData();
+  if (!data.length) { toast('هیچ داده‌ای برای بکاپ وجود ندارد'); return; }
+  // encrypt backup with current password
+  const enc = await encrypt(data, SESSION_PW);
+  const blob = new Blob([JSON.stringify({ v: 1, enc })], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `bank-accounts-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast(`بکاپ رمزنگاری‌شده ${data.length} رکورد ذخیره شد ✓`);
 }
 
-// ── State ───────────────────────────────────────────────────────
-let SESSION_PW = null;
-let editingId  = null;
-
-// ── Lock screen logic ───────────────────────────────────<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" id="theme-color-meta" content="#1a7a5e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="حساب‌های بانکی">
-<title>حساب‌های بانکی</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --accent:      oklch(44% 0.14 162);
-    --accent-2:    oklch(56% 0.14 162);
-    --accent-bg:   oklch(95% 0.04 162);
-    --accent-ring: oklch(70% 0.12 162);
-    --surface:     oklch(98% 0 0);
-    --raised:      oklch(100% 0 0);
-    --border:      oklch(90% 0 0);
-    --text:        oklch(16% 0 0);
-    --muted:       oklch(52% 0 0);
-    --danger:      oklch(52% 0.18 24);
-    --danger-bg:   oklch(97% 0.03 24);
-    --success:     oklch(48% 0.15 145);
-    --success-bg:  oklch(96% 0.04 145);
-    --r1: 8px; --r2: 12px; --r3: 18px;
-  }
-  [data-theme="dark"] {
-    --accent:     oklch(66% 0.13 162);
-    --accent-2:   oklch(74% 0.11 162);
-    --accent-bg:  oklch(22% 0.05 162);
-    --accent-ring:oklch(50% 0.12 162);
-    --surface:    oklch(13% 0 0);
-    --raised:     oklch(18% 0 0);
-    --border:     oklch(27% 0 0);
-    --text:       oklch(94% 0 0);
-    --muted:      oklch(58% 0 0);
-    --danger:     oklch(66% 0.18 24);
-    --danger-bg:  oklch(20% 0.05 24);
-    --success:    oklch(68% 0.14 145);
-    --success-bg: oklch(20% 0.05 145);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Vazirmatn', system-ui, sans-serif; background: var(--surface); color: var(--text); font-size: 15px; line-height: 1.65; min-height: 100dvh; transition: background .2s, color .2s; }
-  #app { max-width: 620px; margin: 0 auto; padding: 24px 16px 96px; }
-  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-  .logo { display: flex; align-items: center; gap: 10px; }
-  .logo-icon { width: 38px; height: 38px; border-radius: var(--r2); background: var(--accent); display: grid; place-items: center; flex-shrink: 0; overflow: hidden; }
-  .logo-icon svg { width: 22px; height: 22px; }
-  h1 { font-size: 17px; font-weight: 700; }
-  .subtitle { font-size: 12px; color: var(--muted); margin-top: 1px; }
-  button { font-family: inherit; cursor: pointer; border: none; border-radius: var(--r1); padding: 9px 18px; font-size: 14px; font-weight: 500; transition: filter .15s, opacity .15s; }
-  button:active { filter: brightness(.9); }
-  button:disabled { opacity: .45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); color: #fff; display: flex; align-items: center; gap: 6px; }
-  .btn-ghost   { background: var(--accent-bg); color: var(--accent); }
-  .btn-danger  { background: var(--danger-bg); color: var(--danger); }
-  .btn-outline { background: var(--raised); color: var(--text); border: 1.5px solid var(--border); }
-  .btn-icon    { background: var(--accent-bg); color: var(--accent); padding: 9px 13px; flex-shrink: 0; font-size: 16px; }
-  .search-row { display: flex; gap: 8px; margin-bottom: 20px; }
-  .search-wrap { position: relative; flex: 1; }
-  .search-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  input[type=text], input[type=search], input[type=password], input[type=tel], textarea {
-    font-family: inherit; font-size: 14px; border: 1.5px solid var(--border); border-radius: var(--r1);
-    padding: 10px 12px; background: var(--raised); color: var(--text); width: 100%; outline: none; transition: border-color .15s, box-shadow .15s;
-  }
-  .search-wrap input { padding-right: 38px; }
-  input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent-ring) 25%, transparent); }
-  .toolbar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
-  .stats { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
-  .stat-chip { background: var(--raised); border: 1px solid var(--border); border-radius: 99px; padding: 4px 12px; font-size: 12px; color: var(--muted); }
-  .stat-chip strong { color: var(--accent); font-weight: 600; }
-  .cards { display: flex; flex-direction: column; gap: 12px; }
-  .card { background: var(--raised); border: 1px solid var(--border); border-radius: var(--r3); padding: 18px; box-shadow: 0 1px 2px oklch(0% 0 0/5%), 0 2px 8px oklch(0% 0 0/4%); transition: box-shadow .2s; }
-  .card:hover { box-shadow: 0 2px 6px oklch(0% 0 0/8%), 0 4px 16px oklch(0% 0 0/6%); }
-  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; gap: 8px; }
-  .card-avatar { width: 40px; height: 40px; border-radius: var(--r2); background: var(--accent-bg); color: var(--accent); display: grid; place-items: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
-  .card-meta { flex: 1; min-width: 0; }
-  .card-name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card-nid  { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .card-actions button { padding: 7px 12px; font-size: 13px; }
-  .divider { height: 1px; background: var(--border); margin: 12px 0; }
-  .card-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
-  .field-item { font-size: 13px; display: flex; flex-direction: column; gap: 2px; }
-  .field-label { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
-  .field-val { font-variant-numeric: tabular-nums; letter-spacing: .02em; font-weight: 500; }
-  .card-notes { margin-top: 10px; font-size: 13px; color: var(--muted); background: var(--surface); border-radius: var(--r1); padding: 8px 12px; }
-  .empty { text-align: center; padding: 64px 24px; color: var(--muted); }
-  .empty-icon { font-size: 40px; margin-bottom: 12px; }
-  .empty h2 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
-  .overlay { position: fixed; inset: 0; background: oklch(0% 0 0/45%); display: flex; align-items: flex-end; justify-content: center; z-index: 100; padding: 16px; backdrop-filter: blur(2px); animation: fade-in .15s ease; }
-  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
-  .sheet { background: var(--surface); border-radius: var(--r3) var(--r3) var(--r2) var(--r2); padding: 24px; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; animation: slide-up .2s cubic-bezier(.22,.68,0,1.2); }
-  @keyframes slide-up { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
-  .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-  .sheet-title { font-size: 17px; font-weight: 700; }
-  .btn-close { background: var(--surface); color: var(--muted); font-size: 22px; padding: 2px 8px; border: 1.5px solid var(--border); line-height: 1; border-radius: var(--r1); }
-  .field-group { display: flex; flex-direction: column; gap: 4px; }
-  label { font-size: 13px; color: var(--muted); font-weight: 500; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .form-actions { display: flex; gap: 8px; margin-top: 4px; }
-  .form-actions button { flex: 1; padding: 12px; font-size: 15px; }
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--surface); padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 500; z-index: 200; white-space: nowrap; animation: toast-in .2s ease; pointer-events: none; }
-  @keyframes toast-in { from { opacity:0; transform: translateX(-50%) translateY(8px) } to { opacity:1; transform: translateX(-50%) translateY(0) } }
-  .listening { animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
-
-  /* Lock screen */
-  #lock-screen { position: fixed; inset: 0; background: var(--surface); z-index: 300; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .lock-box { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
-  .lock-logo { width: 72px; height: 72px; border-radius: 20px; background: var(--accent); display: grid; place-items: center; }
-  .lock-logo svg { width: 40px; height: 40px; }
-  .lock-title { font-size: 20px; font-weight: 700; text-align: center; }
-  .lock-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: -12px; }
-  .lock-fields { width: 100%; display: flex; flex-direction: column; gap: 12px; }
-
-  /* PIN dots display */
-  .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 4px 0; }
-  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; transition: background .15s; }
-  .pin-dot.filled { background: var(--accent); }
-
-  /* Numeric keypad */
-  .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
-  .numpad-btn { background: var(--raised); border: 1.5px solid var(--border); border-radius: var(--r2); padding: 16px; font-size: 20px; font-weight: 600; color: var(--text); text-align: center; transition: background .1s, filter .1s; }
-  .numpad-btn:active { filter: brightness(.88); }
-  .numpad-btn.action { font-size: 14px; color: var(--accent); background: var(--accent-bg); border-color: transparent; }
-  .numpad-btn.del { font-size: 18px; }
-
-  .lock-error { color: var(--danger); font-size: 13px; text-align: center; min-height: 18px; }
-  .lock-hint { font-size: 12px; color: var(--muted); text-align: center; }
-
-  /* Change password */
-  .pw-wrap { position: relative; }
-  .pw-wrap input { padding-left: 44px; }
-  .pw-toggle { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; color: var(--muted); font-size: 16px; cursor: pointer; }
-
-  /* Theme toggle */
-  .theme-btn { background: var(--raised); border: 1.5px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 16px; border-radius: var(--r1); }
-
-  @media (max-width: 400px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    .card-fields { grid-template-columns: 1fr; }
-  }
-</style>
-</head>
-<body>
-
-<!-- Lock Screen -->
-<div id="lock-screen">
-  <div class="lock-box">
-    <div class="lock-logo">
-      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="18" width="28" height="18" rx="4" fill="white" fill-opacity="0.95"/>
-        <path d="M13 18v-5a7 7 0 0 1 14 0v5" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <circle cx="20" cy="27" r="2.5" fill="var(--accent)"/>
-        <line x1="20" y1="29.5" x2="20" y2="32" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="lock-title" id="lock-title">ورود به برنامه</div>
-    <div class="lock-sub" id="lock-sub">پین خود را وارد کنید</div>
-
-    <div class="pin-dots" id="pin-dots">
-      <div class="pin-dot" id="dot-0"></div>
-      <div class="pin-dot" id="dot-1"></div>
-      <div class="pin-dot" id="dot-2"></div>
-      <div class="pin-dot" id="dot-3"></div>
-    </div>
-
-    <div class="lock-error" id="lock-error"></div>
-
-    <div class="numpad" id="numpad">
-      <button class="numpad-btn" onclick="pinKey('1')">۱</button>
-      <button class="numpad-btn" onclick="pinKey('2')">۲</button>
-      <button class="numpad-btn" onclick="pinKey('3')">۳</button>
-      <button class="numpad-btn" onclick="pinKey('4')">۴</button>
-      <button class="numpad-btn" onclick="pinKey('5')">۵</button>
-      <button class="numpad-btn" onclick="pinKey('6')">۶</button>
-      <button class="numpad-btn" onclick="pinKey('7')">۷</button>
-      <button class="numpad-btn" onclick="pinKey('8')">۸</button>
-      <button class="numpad-btn" onclick="pinKey('9')">۹</button>
-      <button class="numpad-btn action" id="pin-action-left" onclick="pinActionLeft()"></button>
-      <button class="numpad-btn" onclick="pinKey('0')">۰</button>
-      <button class="numpad-btn del action" onclick="pinDel()">⌫</button>
-    </div>
-
-    <div class="lock-hint" id="lock-hint"></div>
-  </div>
-</div>
-
-<div id="app" style="display:none">
-  <header>
-    <div class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="18" width="28" height="18" rx="4" fill="white" fill-opacity="0.95"/>
-          <path d="M13 18v-5a7 7 0 0 1 14 0v5" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <circle cx="20" cy="27" r="2.5" fill="var(--accent)"/>
-          <line x1="20" y1="29.5" x2="20" y2="32" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div>
-        <h1>حساب‌های بانکی</h1>
-        <div class="subtitle">رمزنگاری‌شده · محلی</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="theme-btn" onclick="toggleTheme()" id="theme-btn" title="تغییر تم">🌙</button>
-      <button class="btn-icon" onclick="openChangePw()" title="تغییر پین">🔑</button>
-      <button class="btn-primary" onclick="openForm()"><span style="font-size:18px;line-height:1">+</span> افزودن</button>
-    </div>
-  </header>
-
-  <div class="search-row">
-    <div class="search-wrap">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="search" id="search" placeholder="جستجو در نام، کد ملی، شماره حساب..." oninput="render()">
-    </div>
-    <button class="btn-icon" id="mic-btn" onclick="voiceSearch()" title="جستجوی صوتی">🎤</button>
-  </div>
-
-  <div class="toolbar">
-    <div class="stats" id="stats"></div>
-    <button class="btn-outline" onclick="backup()" style="font-size:13px;padding:6px 14px">💾 بکاپ</button>
-    <label class="btn-outline" style="font-size:13px;padding:6px 14px;cursor:pointer;border-radius:var(--r1);border:1.5px solid var(--border)">
-      📂 ری‌استور<input type="file" accept=".json" onchange="restore(event)" style="display:none">
-    </label>
-  </div>
-
-  <div id="list" class="cards"></div>
-</div>
-
-<!-- Form Sheet -->
-<div id="overlay" class="overlay" style="display:none" onclick="overlayClick(event)">
-  <div class="sheet">
-    <div class="sheet-header">
-      <span class="sheet-title" id="form-title">افزودن حساب</span>
-      <button class="btn-close" onclick="closeForm()">×</button>
-    </div>
-    <div class="field-group"><label>نام صاحب حساب *</label><input type="text" id="f-name" placeholder="مثلاً: علی رضایی"></div>
-    <div class="field-group"><label>کد ملی</label><input type="tel" id="f-nid" inputmode="numeric" placeholder="۱۰ رقم"></div>
-    <div class="grid-2">
-      <div class="field-group"><label>شماره حساب ۱</label><input type="tel" id="f-a1" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۲</label><input type="tel" id="f-a2" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۳</label><input type="tel" id="f-a3" inputmode="numeric" placeholder="—"></div>
-      <div class="field-group"><label>شماره حساب ۴</label><input type="tel" id="f-a4" inputmode="numeric" placeholder="—"></div>
-    </div>
-    <div class="field-group"><label>توضیحات</label><textarea id="f-notes" rows="3" style="resize:vertical" placeholder="بانک، شعبه، یا هر یادداشتی..."></textarea></div>
-    <div class="form-actions">
-      <button class="btn-primary" onclick="saveForm()" style="justify-content:center">ذخیره</button>
-      <button class="btn-outline" onclick="closeForm()">انصراف</button>
-    </div>
-  </div>
-</div>
-
-<!-- Change PIN Sheet -->
-<div id="cpw-overlay" class="overlay" style="display:none" onclick="if(event.target===this)closeCpw()">
-  <div class="sheet" style="max-width:400px">
-    <div class="sheet-header">
-      <span class="sheet-title">تغییر پین</span>
-      <button class="btn-close" onclick="closeCpw()">×</button>
-    </div>
-    <div class="field-group"><label>پین فعلی</label>
-      <input type="tel" id="cpw-old" inputmode="numeric" placeholder="پین فعلی" maxlength="8">
-    </div>
-    <div class="field-group"><label>پین جدید (حداقل ۴ رقم)</label>
-      <input type="tel" id="cpw-new" inputmode="numeric" placeholder="پین جدید" maxlength="8">
-    </div>
-    <div class="field-group"><label>تکرار پین جدید</label>
-      <input type="tel" id="cpw-new2" inputmode="numeric" placeholder="تکرار پین جدید" maxlength="8">
-    </div>
-    <div class="lock-error" id="cpw-error"></div>
-    <div class="form-actions">
-      <button class="btn-primary" onclick="changePassword()" style="justify-content:center">ذخیره پین</button>
-      <button class="btn-outline" onclick="closeCpw()">انصراف</button>
-    </div>
-  </div>
-</div>
-
-<script>
-// ── Crypto helpers ──────────────────────────────────────────────
-const DATA_KEY    = 'bk_enc';
-const PW_HASH_KEY = 'bk_ph';
-
-async function deriveKey(password, salt) {
-  const enc = new TextEncoder();
-  const keyMat = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' },
-    keyMat, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
-  );
+async function restore(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      let data;
+      if (parsed.v === 1 && parsed.enc) {
+        // encrypted backup
+        const pw = prompt('رمز عبور بکاپ را وارد کنید:');
+        if (!pw) return;
+        try { data = await decrypt(parsed.enc, pw); }
+        catch { toast('رمز اشتباه یا فایل خراب است'); return; }
+      } else if (Array.isArray(parsed)) {
+        // legacy plain backup
+        data = parsed;
+      } else { throw new Error(); }
+      if (!Array.isArray(data)) throw new Error();
+      if (!confirm(`${data.length} رکورد یافت شد. داده‌های فعلی جایگزین شوند؟`)) return;
+      await saveData(data);
+      render();
+      toast(`${data.length} رکورد بازیابی شد ✓`);
+    } catch { toast('فایل نامعتبر است'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
 }
 
-async function encrypt(data, password) {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv   = crypto.getRandomValues(new Uint8Array(12));
-  const key  = await deriveKey(password, salt);
-  const ct   = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(data)));
-  const buf  = new Uint8Array(16 + 12 + ct.byteLength);
-  buf.set(salt, 0); buf.set(iv, 16); buf.set(new Uint8Array(ct), 28);
-  return btoa(String.fromCharCode(...buf));
+// ── Change Password ────────────────
+function openChangePw() {
+  ['cpw-old','cpw-new','cpw-new2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('cpw-error').textContent = '';
+  document.getElementById('cpw-overlay').style.display = 'flex';
+  setTimeout(() => document.getElementById('cpw-old').focus(), 50);
 }
+function closeCpw() { document.getElementById('cpw-overlay').style.display = 'none'; }
 
-async function decrypt(b64, password) {
-  const buf = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-  const key = await deriveKey(password, buf.slice(0, 16));
-  const pt  = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(16, 28) }, key, buf.slice(28));
-  return JSON.parse(new TextDecoder().decode(pt));
-}
-
-async function hashPassword(pw) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw + 'bk_salt_v1'));
-  return btoa(String.fromCharCode(...new Uint8Array(buf)));
-}
-
-// ── Theme ───────────────────────────────────────────────────────
-let darkMode = localStorage.getItem('bk_theme') === 'dark' ||
-  (!localStorage.getItem('bk_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
-  document.getElementById('theme-btn').textContent = darkMode ? '☀️' : '🌙';
-  document.getElementById('theme-color-meta').content = darkMode ? '#0f1f1c' : '#1a7a5e';
-}
-
-function toggleTheme() {
-  darkMode = !darkMode;
-  localStorage.setItem('bk_theme', darkMode ? 'dark' : 'light');
-  applyTheme();
-}
-
-// ── State ───────────────────────────────────────────────────────
-let SESSION_PW = null;
-let editingId  = null;
-
-// ── PIN logic ───────────────────────────────────────────────────
-const isFirstRun = () => !localStorage.getItem(PW_HASH_KEY);
-let pinBuffer = '';
-let pinStep   = 'enter'; // 'enter' | 'set1' | 'set2'
-let pinFirst  = '';
-const PIN_LEN = 4;
-
-function updateDots() {
-  for (let i = 0; i < PIN_LEN; i++) {
-    document.getElementById('dot-' + i).classList.toggle('filled', i < pinBuffer.length);
-  }
-}
-
-function pinKey(d) {
-  if (pinBuffer.length >= PIN_LEN) return;
-  pinBuffer += d;
-  updateDots();
-  document.getElementById('lock-error').textContent = '';
-  if (pinBuffer.length === PIN_LEN) setTimeout(submitPin, 120);
-}
-
-function pinDel() {
-  pinBuffer = pinBuffer.slice(0, -1);
-  updateDots();
-}
-
-function pinActionLeft() { /* reserved */ }
-
-function resetPinBuffer() {
-  pinBuffer = '';
-  updateDots();
-}
-
-async function submitPin() {
-  const err = document.getElementById('lock-error');
+async function changePassword() {
+  const oldPw = document.getElementById('cpw-old').value;
+  const newPw = document.getElementById('cpw-new').value;
+  const newPw2= document.getElementById('cpw-new2').value;
+  const err   = document.getElementById('cpw-error');
   err.textContent = '';
 
-  if (isFirstRun()) {
-    if (pinStep === 'set1') {
-      if (pinBuffer.length < PIN_LEN) { err.textContent = `پین باید ${PIN_LEN} رقم باشد`; resetPinBuffer(); return; }
-      pinFirst = pinBuffer;
-      pinStep  = 'set2';
-      document.getElementById('lock-sub').textContent = 'پین را دوباره وارد کنید';
-      resetPinBuffer();
-    } else if (pinStep === 'set2') {
-      if (pinBuffer !== pinFirst) {
-        err.textContent = 'پین‌ها یکسان نیستند';
-        pinStep = 'set1';
-        document.getElementById('lock-sub').textContent = 'یک پین ۴ رقمی بسازید';
-        resetPinBuffer();
-        return;
-      }
-      localStorage.setItem(PW_HASH_KEY, await hashPassword(pinBuffer));
-      SESSION_PW = pinBuffer;
-      await saveData([]);
-      unlock();
-    }
-  } else {
-    const stored = localStorage.getItem(PW_HASH_KEY);
-    if (await hashPassword(pinBuffer) !== stored) {
-      err.textContent = 'پین اشتباه است';
-      resetPinBuffer();
-      return;
-    }
-    SESSION_PW = pinBuffer;
-    unlock();
-  }
+  const stored = localStorage.getItem(PW_HASH_KEY);
+  if (await hashPassword(oldPw) !== stored) { err.textContent = 'رمز فعلی اشتباه است'; return; }
+  if (newPw.length < 4)  { err.textContent = 'رمز جدید باید حداقل ۴ کاراکتر باشد'; return; }
+  if (newPw !== newPw2)  { err.textContent = 'رمزهای جدید یکسان نیستند'; return; }
+
+  // re-encrypt all data with new password
+  const data = await loadData(); // decrypt with old SESSION_PW
+  SESSION_PW = newPw;
+  await saveData(data);          // re-encrypt with new password
+  localStorage.setItem(PW_HASH_KEY, await hashPassword(newPw));
+  closeCpw();
+  toast('رمز عبور با موفقیت تغییر کرد ✓');
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  applyTheme();
-  if (isFirstRun()) {
-    pinStep = 'set1';
-    document.getElementById('lock-title').textContent = 'ساخت پین';
-    document.getElementById('lock-sub').textContent   = 'یک پین ۴ رقم
+// ── Voice Search ────────────────
+function voiceSearch() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('مرورگر شما از جستجوی صوتی پشتیبانی نمی‌کند'); return; }
+  const btn = document.getElementById('mic-btn');
+  const r = new SR();
+  r.lang = 'fa-IR';
+  r.onstart  = () => { btn.textContent = '🔴'; btn.classList.add('listening'); };
+  r.onend    = () => { btn.textContent = '🎤'; btn.classList.remove('listening'); };
+  r.onresult = e => { document.getElementById('search').value = e.results[0][0].transcript; render(); };
+  r.onerror  = ev => toast('خطا در جستجوی صوتی: ' + ev.error);
+  r.start();
+}
+
+// ── PWA ────────────────
+const manifest = {
+  name: 'حساب‌های بانکی', short_name: 'حساب‌ها',
+  start_url: location.href, display: 'standalone',
+  background_color: '#f7faf9', theme_color: '#1a7a5e',
+  lang: 'fa', dir: 'rtl',
+  icons: [{ src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a7a5e'/><text y='.9em' font-size='70' x='15'>🏦</text></svg>", sizes: '192x192', type: 'image/svg+xml' }]
+};
+const mBlob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+const mLink = document.createElement('link');
+mLink.rel = 'manifest'; mLink.href = URL.createObjectURL(mBlob);
+document.head.appendChild(mLink);
+
+if ('serviceWorker' in navigator) {
+  const swCode = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('shell')));});`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode],{type:'text/javascript'})),{type:'classic'}).catch(()=>{});
+}
+</script>
+</body>
+</html>
+
+
