@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a7a5e">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="حساب‌های بانکی">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
 <title>حساب‌های بانکی</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -604,25 +607,15 @@ function voiceSearch() {
   r.start();
 }
 
-// ── PWA ────────────────
-const manifest = {
-  name: 'حساب‌های بانکی', short_name: 'حساب‌ها',
-  start_url: location.href, display: 'standalone',
-  background_color: '#f7faf9', theme_color: '#1a7a5e',
-  lang: 'fa', dir: 'rtl',
-  icons: [{ src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a7a5e'/><text y='.9em' font-size='70' x='15'>🏦</text></svg>", sizes: '192x192', type: 'image/svg+xml' }]
-};
-const mBlob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
-const mLink = document.createElement('link');
-mLink.rel = 'manifest'; mLink.href = URL.createObjectURL(mBlob);
-document.head.appendChild(mLink);
-
+// ── PWA Service Worker ─────────
 if ('serviceWorker' in navigator) {
-  const swCode = `self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('shell')));});`;
-  navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode],{type:'text/javascript'})),{type:'classic'}).catch(()=>{});
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then((reg) => console.log('Service Worker فعال شد:', reg.scope))
+      .catch((err) => console.error('خطا در ثبت Service Worker:', err));
+  });
 }
 </script>
 </body>
 </html>
-
 
